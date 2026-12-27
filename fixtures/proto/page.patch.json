@@ -1,0 +1,85 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "page.patch",
+  "cases": [
+    {
+      "name": "value and text (spec)",
+      "valid": true,
+      "hex": "83 18 22 00 A2 01 02 0D 82 83 04 02 A1 06 19 01 72 83 04 03 A1 07 63 33 37 25",
+      "decoded": {
+        "t": "page.patch",
+        "id": 0,
+        "body": {
+          "p": 2,
+          "n": [
+            [
+              4,
+              2,
+              {
+                "v": 370
+              }
+            ],
+            [
+              4,
+              3,
+              {
+                "s": "37%"
+              }
+            ]
+          ]
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "add layer, remove layer, key state, spark push",
+      "valid": true,
+      "hex": "83 18 22 18 1F A2 01 01 0D 84 83 04 05 A3 04 04 05 84 00 00 14 14 08 1A 00 FF 00 00 83 04 06 F6 83 04 18 FF A1 0B 04 83 04 02 A1 18 24 43 05 06 07",
+      "decoded": {
+        "t": "page.patch",
+        "id": 31,
+        "body": {
+          "p": 1,
+          "n": [
+            [
+              4,
+              5,
+              {
+                "y": 4,
+                "r": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "c": 16711680
+              }
+            ],
+            [
+              4,
+              6,
+              null
+            ],
+            [
+              4,
+              255,
+              {
+                "st": 4
+              }
+            ],
+            [
+              4,
+              2,
+              {
+                "push": {
+                  "$b": "050607"
+                }
+              }
+            ]
+          ]
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

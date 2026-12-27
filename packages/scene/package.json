@@ -1,0 +1,21 @@
+{
+  "name": "@streamy/scene",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js -c ../../jest.config.ts --selectProjects @streamy/scene --passWithNoTests"
+  },
+  "dependencies": {
+    "@streamy/types": "workspace:*",
+    "@streamy/protocol": "workspace:*",
+    "@streamy/expr": "workspace:*"
+  }
+}

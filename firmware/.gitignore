@@ -1,0 +1,5 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+tools/fontwork/node_modules/

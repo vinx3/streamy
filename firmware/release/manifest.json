@@ -1,0 +1,37 @@
+{
+  "version": "0.1.3",
+  "builtAt": "2026-12-01T13:22:35.185Z",
+  "idf": "v5.5.6",
+  "chip": "esp32s3",
+  "flashSize": "16MB",
+  "board": "guition-esp32-s3-4848s040",
+  "image": "streamy-factory.bin",
+  "bytes": 855280,
+  "sha256": "6f0ee1b594fe153a74f3260fda86cb7b53b83b66798d10d1da7a875cf42681bf",
+  "parts": [
+    {
+      "name": "bootloader",
+      "offset": "0x0",
+      "bytes": 18640,
+      "sha256": "265c3b5d7f820c3862542fcdf6cf61aa9be6a8db5036f8b5980ff923e916df3c"
+    },
+    {
+      "name": "partition-table",
+      "offset": "0x8000",
+      "bytes": 3072,
+      "sha256": "785ba6237cde543c7b213fa312b5a360157b0237b0dad3932d6d1da1234ce8d4"
+    },
+    {
+      "name": "otadata",
+      "offset": "0xf000",
+      "bytes": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    {
+      "name": "app",
+      "offset": "0x20000",
+      "bytes": 724208,
+      "sha256": "fc9f82740925e0e0eb464c4398416fb9dad87d508be41d6f0af73590628c9b62"
+    }
+  ]
+}

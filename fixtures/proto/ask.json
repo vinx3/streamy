@@ -1,0 +1,22 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "ask",
+  "cases": [
+    {
+      "name": "confirm",
+      "valid": true,
+      "hex": "83 18 28 0F A4 07 65 51 75 69 74 3F 18 97 64 51 75 69 74 18 98 66 43 61 6E 63 65 6C 14 19 13 88",
+      "decoded": {
+        "t": "ask",
+        "id": 15,
+        "body": {
+          "s": "Quit?",
+          "yes": "Quit",
+          "no": "Cancel",
+          "ms": 5000
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

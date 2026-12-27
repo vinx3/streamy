@@ -1,0 +1,421 @@
+{
+  "format": "cases[]: { name, hex (the byte stream), chunks (optional chunk sizes; the rest is one chunk), frames[] expected in order, text (concatenation of every text item), noise (count of noise segments: not a frame and under 80% printable) }. Text may be split into several items; compare the concatenation.",
+  "cases": [
+    {
+      "name": "worked frames back to back",
+      "hex": "00 02 17 01 01 02 0A 08 01 01 4D 3C 2B 1A 01 02 01 05 4A 2E 2C DE 00 00 02 15 01 01 02 09 07 01 01 0D F0 FE CA 07 04 01 6E 65 70 89 00 00 03 16 80 01 02 10 0A 01 4D 3C 2B 1A 0D F0 FE CA 04 04 02 1F 01 01 05 FE 08 B8 43 00 00 03 11 80 02 05 01 05 E4 02 65 CE 00 00 03 12 80 02 05 01 05 4A 70 F1 48 00 00 03 13 40 03 05 04 09 61 62 63 64 26 2E EE F4 00 00 03 18 40 03 01 04 04 20 A1 07 05 61 ED 4E 03 00",
+      "frames": [
+        {
+          "type": "announce",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 0,
+          "seq": 0,
+          "ack": 0,
+          "payload": "01014d3c2b1a01000100"
+        },
+        {
+          "type": "hello",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 0,
+          "seq": 0,
+          "ack": 0,
+          "payload": "01010df0feca000401"
+        },
+        {
+          "type": "helloAck",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 0,
+          "payload": "014d3c2b1a0df0feca0004021f000000"
+        },
+        {
+          "type": "ack",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        },
+        {
+          "type": "nak",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        },
+        {
+          "type": "ping",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 4,
+          "seq": 0,
+          "ack": 5,
+          "payload": "61626364"
+        },
+        {
+          "type": "baudReq",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 4,
+          "seq": 0,
+          "ack": 1,
+          "payload": "20a10700"
+        }
+      ],
+      "text": "",
+      "noise": 0
+    },
+    {
+      "name": "data frames",
+      "hex": "00 06 10 83 07 03 14 04 83 18 80 0D A5 01 02 02 04 0A 03 14 18 54 13 1A 08 01 E2 40 B8 F0 62 61 00 00 06 10 43 03 08 1A 04 83 18 22 1B A2 01 02 0D 82 83 04 02 A1 06 19 01 72 83 04 03 A1 07 63 33 37 25 BF 90 3C 2E 00 00 06 10 47 04 08 15 07 01 53 59 41 31 01 02 02 02 02 01 01 02 04 01 01 01 08 55 AA FF 9C E5 DF 51 00",
+      "frames": [
+        {
+          "type": "data",
+          "first": true,
+          "last": true,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 7,
+          "ack": 3,
+          "payload": "83188000a5010202040a03141854131a0001e240"
+        },
+        {
+          "type": "data",
+          "first": true,
+          "last": true,
+          "bulk": false,
+          "rwnd": 4,
+          "seq": 3,
+          "ack": 8,
+          "payload": "83182200a201020d82830402a106190172830403a10763333725"
+        },
+        {
+          "type": "data",
+          "first": true,
+          "last": true,
+          "bulk": true,
+          "rwnd": 4,
+          "seq": 4,
+          "ack": 8,
+          "payload": "01535941310100020002000000040000000055aaff"
+        }
+      ],
+      "text": "",
+      "noise": 0
+    },
+    {
+      "name": "same stream in one byte chunks",
+      "hex": "00 06 10 83 07 03 14 04 83 18 80 0D A5 01 02 02 04 0A 03 14 18 54 13 1A 08 01 E2 40 B8 F0 62 61 00 00 06 10 43 03 08 1A 04 83 18 22 1B A2 01 02 0D 82 83 04 02 A1 06 19 01 72 83 04 03 A1 07 63 33 37 25 BF 90 3C 2E 00",
+      "chunks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "frames": [
+        {
+          "type": "data",
+          "first": true,
+          "last": true,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 7,
+          "ack": 3,
+          "payload": "83188000a5010202040a03141854131a0001e240"
+        },
+        {
+          "type": "data",
+          "first": true,
+          "last": true,
+          "bulk": false,
+          "rwnd": 4,
+          "seq": 3,
+          "ack": 8,
+          "payload": "83182200a201020d82830402a106190172830403a10763333725"
+        }
+      ],
+      "text": "",
+      "noise": 0
+    },
+    {
+      "name": "ROM boot text before an ANNOUNCE (text never forges a frame)",
+      "hex": "45 53 50 2D 52 4F 4D 3A 65 73 70 33 32 73 33 2D 32 30 32 31 30 33 32 37 0D 0A 42 75 69 6C 64 3A 4D 61 72 20 32 37 20 32 30 32 31 0D 0A 72 73 74 3A 30 78 31 20 28 50 4F 57 45 52 4F 4E 29 2C 62 6F 6F 74 3A 30 78 38 20 28 53 50 49 5F 46 41 53 54 5F 46 4C 41 53 48 5F 42 4F 4F 54 29 0D 0A 00 02 17 01 01 02 0A 08 01 01 4D 3C 2B 1A 01 02 01 05 4A 2E 2C DE 00",
+      "frames": [
+        {
+          "type": "announce",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 0,
+          "seq": 0,
+          "ack": 0,
+          "payload": "01014d3c2b1a01000100"
+        }
+      ],
+      "text": "ESP-ROM:esp32s3-20210327\r\nBuild:Mar 27 2021\r\nrst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)\r\n",
+      "noise": 0
+    },
+    {
+      "name": "text between two frames",
+      "hex": "00 03 11 80 02 05 01 05 E4 02 65 CE 00 49 20 28 31 32 33 29 20 73 79 5F 6C 69 6E 6B 3A 20 68 65 6C 6C 6F 0D 0A 00 03 12 80 02 05 01 05 4A 70 F1 48 00",
+      "frames": [
+        {
+          "type": "ack",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        },
+        {
+          "type": "nak",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        }
+      ],
+      "text": "I (123) sy_link: hello\r\n",
+      "noise": 0
+    },
+    {
+      "name": "binary garbage before a frame is noise, the frame survives",
+      "hex": "9C FE 81 17 03 FA E0 91 AA BB 00 03 11 80 02 05 01 05 E4 02 65 CE 00",
+      "frames": [
+        {
+          "type": "ack",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        }
+      ],
+      "text": "",
+      "noise": 1
+    },
+    {
+      "name": "flipped byte fails the CRC: one noise segment, next frame fine",
+      "hex": "00 06 10 43 03 08 1A 04 83 18 22 1B E2 01 02 0D 82 83 04 02 A1 06 19 01 72 83 04 03 A1 07 63 33 37 25 BF 90 3C 2E 00 00 03 11 80 02 05 01 05 E4 02 65 CE 00",
+      "frames": [
+        {
+          "type": "ack",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        }
+      ],
+      "text": "",
+      "noise": 1
+    },
+    {
+      "name": "duplicated delimiters make empty segments that are ignored",
+      "hex": "00 00 00 00 03 11 80 02 05 01 05 E4 02 65 CE 00 00 00 00 03 12 80 02 05 01 05 4A 70 F1 48 00 00",
+      "frames": [
+        {
+          "type": "ack",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        },
+        {
+          "type": "nak",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        }
+      ],
+      "text": "",
+      "noise": 0
+    },
+    {
+      "name": "truncated frame is flushed by the next leading delimiter",
+      "hex": "00 06 10 43 03 08 1A 04 83 18 22 1B A2 01 02 0D 82 83 04 02 00 03 11 80 02 05 01 05 E4 02 65 CE 00",
+      "frames": [
+        {
+          "type": "ack",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        }
+      ],
+      "text": "",
+      "noise": 1
+    },
+    {
+      "name": "two frames merged by lost delimiters fail as one segment",
+      "hex": "00 03 11 80 02 05 01 05 E4 02 65 CE 03 12 80 02 05 01 05 4A 70 F1 48 00 00 03 13 40 03 05 04 09 61 62 63 64 26 2E EE F4 00",
+      "frames": [
+        {
+          "type": "ping",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 4,
+          "seq": 0,
+          "ack": 5,
+          "payload": "61626364"
+        }
+      ],
+      "text": "",
+      "noise": 1
+    },
+    {
+      "name": "unsupported version with a valid CRC is dropped",
+      "hex": "00 03 21 80 02 05 01 05 49 05 1F CA 00 00 03 11 80 02 05 01 05 E4 02 65 CE 00",
+      "frames": [
+        {
+          "type": "ack",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 5,
+          "payload": ""
+        }
+      ],
+      "text": "",
+      "noise": 1
+    },
+    {
+      "name": "frame split at an arbitrary point",
+      "hex": "00 03 16 80 01 02 10 0A 01 4D 3C 2B 1A 0D F0 FE CA 04 04 02 1F 01 01 05 FE 08 B8 43 00 00 06 10 83 07 03 14 04 83 18 80 0D A5 01 02 02 04 0A 03 14 18 54 13 1A 08 01 E2 40 B8 F0 62 61 00",
+      "chunks": [
+        5,
+        17,
+        3,
+        200
+      ],
+      "frames": [
+        {
+          "type": "helloAck",
+          "first": false,
+          "last": false,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 0,
+          "ack": 0,
+          "payload": "014d3c2b1a0df0feca0004021f000000"
+        },
+        {
+          "type": "data",
+          "first": true,
+          "last": true,
+          "bulk": false,
+          "rwnd": 8,
+          "seq": 7,
+          "ack": 3,
+          "payload": "83188000a5010202040a03141854131a0001e240"
+        }
+      ],
+      "text": "",
+      "noise": 0
+    }
+  ]
+}

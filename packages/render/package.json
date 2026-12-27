@@ -1,0 +1,25 @@
+{
+  "name": "@streamy/render",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js -c ../../jest.config.ts --selectProjects @streamy/render --passWithNoTests",
+    "gate": "tsx scripts/visual-gate.ts",
+    "gen:fixtures": "tsx scripts/gen-blend-fixture.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "@streamy/types": "workspace:*",
+    "lucide-static": "1.83.0"
+  }
+}

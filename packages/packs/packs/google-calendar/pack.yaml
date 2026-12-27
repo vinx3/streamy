@@ -1,0 +1,45 @@
+# Google Calendar: the next three events as full-width rows, from the calendar plugin
+# (packages/plugins-calendar). The plugin reads the Mac's Calendar store (EventKit), so your
+# Google calendars show up once they sync into the macOS Calendar app. Tap a row to open its
+# meeting link; hold it to open Calendar at today.
+pack: 1
+id: google-calendar
+name: Google Calendar
+description: The next three calendar events (rolls over to the coming days); tap one to join its meeting.
+icon: lucide:calendar-days
+tone: azure
+category: productivity
+requires:
+  plugins: [calendar]
+profile:
+  name: Calendar
+  tone: azure
+  # No `when`: nothing to follow, so installing adds a key that opens this profile, and the
+  # bottom row has the way back.
+  grid: [3, 4]
+  pages:
+    - id: agenda
+      title: Today
+      keys:
+        - { id: now, at: [0, 0], span: [3, 1], tile: calendar.event, with: { index: 0 } }
+        - { id: next, at: [0, 1], span: [3, 1], tile: calendar.event, with: { index: 1 } }
+        - { id: later, at: [0, 2], span: [3, 1], tile: calendar.event, with: { index: 2 } }
+        - id: back
+          at: [0, 3]
+          do: core.nav
+          with: { back: true }
+          face: { icon: lucide:arrow-left, label: Back }
+        - id: open-calendar
+          at: [1, 3]
+          do: core.url
+          with: { url: https://calendar.google.com }
+          face: { icon: lucide:calendar-days, label: Calendar, tone: azure }
+        # https://support.google.com/a/users/answer/9948896: "enter meet.new"
+        - id: new-meeting
+          at: [2, 3]
+          do: core.url
+          with: { url: https://meet.new }
+          face: { icon: lucide:video, label: New call, tone: lime }
+keys:
+  - { id: next-event, title: Next event, tile: calendar.next }
+notes: Needs the calendar plugin; adding the pack turns it on.

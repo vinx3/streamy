@@ -1,0 +1,35 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "err",
+  "cases": [
+    {
+      "name": "unknown type (spec)",
+      "valid": true,
+      "hex": "83 02 09 A2 18 88 01 18 89 18 7F",
+      "decoded": {
+        "t": "err",
+        "id": 9,
+        "body": {
+          "code": 1,
+          "ref": 127
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "busy with text",
+      "valid": true,
+      "hex": "83 02 0C A3 18 88 05 18 89 18 31 07 67 6E 6F 20 73 6C 6F 74",
+      "decoded": {
+        "t": "err",
+        "id": 12,
+        "body": {
+          "code": 5,
+          "ref": 49,
+          "s": "no slot"
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

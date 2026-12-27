@@ -1,0 +1,54 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "ev.swipe",
+  "cases": [
+    {
+      "name": "left edge swipe",
+      "valid": true,
+      "hex": "83 18 81 00 A4 0A 01 18 93 F5 18 94 01 18 95 02",
+      "decoded": {
+        "t": "ev.swipe",
+        "id": 0,
+        "body": {
+          "e": 1,
+          "edge": true,
+          "from": 1,
+          "to": 2
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "bottom edge swipe up",
+      "valid": true,
+      "hex": "83 18 81 00 A4 0A 03 18 93 F5 18 94 01 18 95 F6",
+      "decoded": {
+        "t": "ev.swipe",
+        "id": 0,
+        "body": {
+          "e": 3,
+          "edge": true,
+          "from": 1,
+          "to": null
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "no target page",
+      "valid": true,
+      "hex": "83 18 81 00 A4 0A 02 18 93 F4 18 94 01 18 95 F6",
+      "decoded": {
+        "t": "ev.swipe",
+        "id": 0,
+        "body": {
+          "e": 2,
+          "edge": false,
+          "from": 1,
+          "to": null
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

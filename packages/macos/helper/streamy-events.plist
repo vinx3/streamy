@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key>
+  <string>dev.streamy.events</string>
+  <key>CFBundleName</key>
+  <string>streamy-events</string>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>streamy shows today's calendar events on the deck and opens their meeting links.</string>
+  <key>NSCalendarsUsageDescription</key>
+  <string>streamy shows today's calendar events on the deck and opens their meeting links.</string>
+</dict>
+</plist>

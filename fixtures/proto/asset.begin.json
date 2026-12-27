@@ -1,0 +1,63 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "asset.begin",
+  "cases": [
+    {
+      "name": "single blob (spec)",
+      "valid": true,
+      "hex": "83 18 31 0C A3 09 48 28 88 65 81 4E 58 0C C7 12 01 18 85 14",
+      "decoded": {
+        "t": "asset.begin",
+        "id": 12,
+        "body": {
+          "a": {
+            "$b": "288865814e580cc7"
+          },
+          "x": 1,
+          "len": 20
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "pinned blob",
+      "valid": true,
+      "hex": "83 18 31 13 A4 12 02 09 48 05 16 27 38 49 5A 6B 7C 18 85 19 0C 80 18 87 F5",
+      "decoded": {
+        "t": "asset.begin",
+        "id": 19,
+        "body": {
+          "x": 2,
+          "a": {
+            "$b": "05162738495a6b7c"
+          },
+          "len": 3200,
+          "pin": true
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "pack of two",
+      "valid": true,
+      "hex": "83 18 31 14 A3 12 03 0D 82 48 06 17 28 39 4A 5B 6C 7D 48 07 18 29 3A 4B 5C 6D 7E 18 85 19 07 08",
+      "decoded": {
+        "t": "asset.begin",
+        "id": 20,
+        "body": {
+          "x": 3,
+          "n": [
+            {
+              "$b": "061728394a5b6c7d"
+            },
+            {
+              "$b": "0718293a4b5c6d7e"
+            }
+          ],
+          "len": 1800
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

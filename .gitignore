@@ -1,0 +1,17 @@
+# Reverse-engineering notes, probe firmware and device flash dumps: local only, not published
+.re/
+*.bin
+!firmware/release/streamy-factory.bin
+
+node_modules/
+dist/
+build/
+.pio/
+managed_components/
+sdkconfig.old
+.DS_Store
+coverage/
+*.tsbuildinfo
+.vscode/
+test-results/
+playwright-report/

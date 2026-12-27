@@ -1,0 +1,159 @@
+{
+  "format": "cases[]: valid=true: decode(hex) equals decoded and never throws. valid=false: decode(hex) must report an error (TS: throws CodecError; C: negative return); roundtrip is true only for unknown types, which are kept as raw bytes.",
+  "cases": [
+    {
+      "name": "unknown type with id (reply ERR 1 expected)",
+      "valid": true,
+      "hex": "83 18 7F 09 A0",
+      "decoded": {
+        "t": "unknown",
+        "type": 127,
+        "id": 9,
+        "raw": {
+          "$b": "83187f09a0"
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "unknown type without id (ignored)",
+      "valid": true,
+      "hex": "83 18 7F 00 A1 01 02",
+      "decoded": {
+        "t": "unknown",
+        "type": 127,
+        "id": 0,
+        "raw": {
+          "$b": "83187f00a10102"
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "reserved ev.drag decodes as unknown",
+      "valid": true,
+      "hex": "83 18 87 00 A0",
+      "decoded": {
+        "t": "unknown",
+        "type": 135,
+        "id": 0,
+        "raw": {
+          "$b": "83188700a0"
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "unknown body key 200 is skipped",
+      "valid": true,
+      "hex": "83 18 26 00 A5 01 02 18 C8 05 02 04 0A 01 14 18 DC",
+      "decoded": {
+        "t": "fx",
+        "id": 0,
+        "body": {
+          "p": 2,
+          "k": 4,
+          "e": 1,
+          "ms": 220
+        }
+      },
+      "roundtrip": false
+    },
+    {
+      "name": "unknown key inside a nested map is skipped",
+      "valid": true,
+      "hex": "83 18 29 10 A5 12 00 18 8E 00 18 8F 00 18 90 F5 18 91 A2 18 C8 01 0A 01",
+      "decoded": {
+        "t": "timer.set",
+        "id": 16,
+        "body": {
+          "x": 0,
+          "durMs": 0,
+          "remMs": 0,
+          "run": true,
+          "done": {
+            "e": 1
+          }
+        }
+      },
+      "roundtrip": false
+    },
+    {
+      "name": "truncated",
+      "valid": false,
+      "hex": "83 18 26 00 A4 01 02 02",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "trailing byte",
+      "valid": false,
+      "hex": "83 01 09 A0 00",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "not an array",
+      "valid": false,
+      "hex": "A0",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "array of two",
+      "valid": false,
+      "hex": "82 01 09",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "body is not a map",
+      "valid": false,
+      "hex": "83 01 09 80",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "float in body",
+      "valid": false,
+      "hex": "83 18 26 00 A1 06 F9 3C 00",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "tag in body",
+      "valid": false,
+      "hex": "83 01 09 A1 01 C0 00",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "indefinite array",
+      "valid": false,
+      "hex": "83 01 09 A1 01 9F 01 FF",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "map key is a text string",
+      "valid": false,
+      "hex": "83 01 09 A1 61 70 01",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "id above 65535",
+      "valid": false,
+      "hex": "83 01 1A 00 01 00 00 A0",
+      "decoded": null,
+      "roundtrip": false
+    },
+    {
+      "name": "negative message type",
+      "valid": false,
+      "hex": "83 20 09 A0",
+      "decoded": null,
+      "roundtrip": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "streamy",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --passWithNoTests",
+    "e2e": "pnpm -r --if-present e2e",
+    "gen": "pnpm -r --if-present gen",
+    "fw:build": "sh -c 'export PATH=\"$HOME/esp/pybin:$PATH\"; . \"$HOME/esp/esp-idf/export.sh\" >/dev/null && cd firmware && idf.py build'",
+    "fw:release": "node firmware/tools/release.mjs",
+    "fw:test": "cmake -S firmware/host_test -B firmware/host_test/build -G Ninja >/dev/null && cmake --build firmware/host_test/build && ctest --test-dir firmware/host_test/build --output-on-failure",
+    "fw:flash": "sh -c 'export PATH=\"$HOME/esp/pybin:$PATH\"; . \"$HOME/esp/esp-idf/export.sh\" >/dev/null && cd firmware && idf.py -p ${STREAMY_PORT:-/dev/cu.usbserial-110} -b 460800 flash'",
+    "streamy": "node packages/core/bin/streamy.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@jest/globals": "^30.5.2",
+    "@swc/core": "1.16.22",
+    "@swc/jest": "0.2.39",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "jest": "^30.5.2",
+    "jiti": "2.7.0",
+    "prettier": "3.10.1",
+    "ts-node": "10.9.2",
+    "tsx": "4.23.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

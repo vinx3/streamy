@@ -1,0 +1,40 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "sys.set",
+  "cases": [
+    {
+      "name": "all fields",
+      "valid": true,
+      "hex": "83 13 03 A9 18 61 18 CC 18 62 19 01 2C 18 63 18 3C 18 64 18 26 18 65 19 02 58 18 66 19 17 70 18 3D 00 18 A1 01 18 A2 01",
+      "decoded": {
+        "t": "sys.set",
+        "id": 3,
+        "body": {
+          "bri": 204,
+          "fadeMs": 300,
+          "dimAfterS": 60,
+          "dimBri": 38,
+          "sleepAfterS": 600,
+          "goneMs": 6000,
+          "rot": 0,
+          "homeGesture": 1,
+          "swipeUp": 1
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "only brightness",
+      "valid": true,
+      "hex": "83 13 04 A1 18 61 18 FF",
+      "decoded": {
+        "t": "sys.set",
+        "id": 4,
+        "body": {
+          "bri": 255
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

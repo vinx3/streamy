@@ -1,0 +1,84 @@
+# Browser tabs for Chrome, Safari and Arc on macOS. Chords checked 2026-11-28 against:
+#   Chrome: https://support.google.com/chrome/answer/157179 (Mac section)
+#   Safari: https://support.apple.com/guide/safari/keyboard-and-other-shortcuts-cpsh003/mac and
+#           https://support.apple.com/guide/mac-help/mchlgtd_web01/mac
+#   Arc:    https://resources.arc.net/hc/en-us/articles/20595231349911-Keyboard-Shortcuts and its
+#           release notes (cmd+t opens Arc's Command Bar, its way to open a tab)
+# The browsers disagree on switching tabs and reloading, so those keys check the frontmost app
+# (sys:app.id) and send that browser's own chord:
+#   next / previous tab: Chrome ⌘⌥→ / ⌘⌥←, Safari ⇧⌘] / ⇧⌘[. Arc's page could not be checked,
+#     so these two keys do nothing in Arc.
+#   reload: Chrome documents only ⇧⌘R ("Reload your current page, ignoring cached content"),
+#     Arc documents ⇧⌘R as hard refresh. Safari documents no reload shortcut (⇧⌘R is Reader
+#     there), so the key does nothing in Safari.
+pack: 1
+id: browser
+name: Browser
+description: New tab, reopen a closed tab, switch tabs, reload and the address bar.
+icon: lucide:globe
+tone: cyan
+category: productivity
+requires:
+  apps: [com.google.Chrome, com.apple.Safari, company.thebrowser.Browser]
+profile:
+  name: Browser
+  tone: cyan
+  # Installing keeps only the browsers that are on this Mac.
+  when:
+    - { app: com.google.Chrome }
+    - { app: com.apple.Safari }
+    - { app: company.thebrowser.Browser }
+  grid: [3, 2]
+  pages:
+    - id: tabs
+      title: Browser
+      keys:
+        # Chrome "Open a new tab, and jump to it" ⌘ + t; Safari "Press Command-T"
+        - id: new-tab
+          at: [0, 0]
+          do: core.hotkey
+          with: { keys: cmd+t }
+          face: { icon: lucide:square-plus, label: New tab, tone: cyan }
+        # Chrome ⌘ + Shift + t; Safari "Reopen the last tab you closed" Shift-Command-T
+        - id: reopen
+          at: [1, 0]
+          do: core.hotkey
+          with: { keys: cmd+shift+t }
+          face: { icon: lucide:undo-2, label: Reopen }
+        # Chrome "Jump to the address bar" ⌘ + l; Safari "Select the Smart Search field" Command-L
+        - id: address
+          at: [2, 0]
+          do: core.hotkey
+          with: { keys: cmd+l }
+          face: { icon: lucide:link, label: Address }
+        - id: prev-tab
+          at: [0, 1]
+          do: core.multi
+          with:
+            steps:
+              - if: "sys:app.id == 'com.google.Chrome'"
+                then: [{ do: core.hotkey, with: { keys: cmd+opt+left } }]
+              - if: "sys:app.id == 'com.apple.Safari'"
+                then: [{ do: core.hotkey, with: { keys: cmd+shift+leftbracket } }]
+          face: { icon: lucide:chevron-left, label: Prev tab }
+        - id: reload
+          at: [1, 1]
+          do: core.multi
+          with:
+            steps:
+              - if: "sys:app.id == 'com.google.Chrome' || sys:app.id == 'company.thebrowser.Browser'"
+                then: [{ do: core.hotkey, with: { keys: cmd+shift+r } }]
+          face: { icon: lucide:rotate-cw, label: Reload }
+        - id: next-tab
+          at: [2, 1]
+          do: core.multi
+          with:
+            steps:
+              - if: "sys:app.id == 'com.google.Chrome'"
+                then: [{ do: core.hotkey, with: { keys: cmd+opt+right } }]
+              - if: "sys:app.id == 'com.apple.Safari'"
+                then: [{ do: core.hotkey, with: { keys: cmd+shift+rightbracket } }]
+          face: { icon: lucide:chevron-right, label: Next tab }
+notes: >-
+  Tab switching works in Chrome and Safari; reload works in Chrome and Arc (Safari documents no
+  reload shortcut).

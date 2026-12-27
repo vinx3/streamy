@@ -1,0 +1,37 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "fx",
+  "cases": [
+    {
+      "name": "ok ring (spec)",
+      "valid": true,
+      "hex": "83 18 26 00 A4 01 02 02 04 0A 01 14 18 DC",
+      "decoded": {
+        "t": "fx",
+        "id": 0,
+        "body": {
+          "p": 2,
+          "k": 4,
+          "e": 1,
+          "ms": 220
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "without duration",
+      "valid": true,
+      "hex": "83 18 26 00 A3 01 02 02 04 0A 07",
+      "decoded": {
+        "t": "fx",
+        "id": 0,
+        "body": {
+          "p": 2,
+          "k": 4,
+          "e": 7
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

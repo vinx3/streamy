@@ -1,0 +1,23 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "ev.warn",
+  "cases": [
+    {
+      "name": "unknown prop",
+      "valid": true,
+      "hex": "83 18 86 00 A5 0A 02 01 01 02 03 03 02 07 67 70 72 6F 70 20 39 39",
+      "decoded": {
+        "t": "ev.warn",
+        "id": 0,
+        "body": {
+          "e": 2,
+          "p": 1,
+          "k": 3,
+          "i": 2,
+          "s": "prop 99"
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

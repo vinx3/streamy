@@ -1,0 +1,36 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "ev.need",
+  "cases": [
+    {
+      "name": "assets",
+      "valid": true,
+      "hex": "83 18 85 00 A1 0D 81 48 08 19 2A 3B 4C 5D 6E 7F",
+      "decoded": {
+        "t": "ev.need",
+        "id": 0,
+        "body": {
+          "n": [
+            {
+              "$b": "08192a3b4c5d6e7f"
+            }
+          ]
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "page model",
+      "valid": true,
+      "hex": "83 18 85 00 A1 01 05",
+      "decoded": {
+        "t": "ev.need",
+        "id": 0,
+        "body": {
+          "p": 5
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

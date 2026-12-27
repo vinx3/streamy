@@ -1,0 +1,26 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "asset.query",
+  "cases": [
+    {
+      "name": "two ids",
+      "valid": true,
+      "hex": "83 18 30 12 A1 0D 82 48 01 12 23 34 45 56 67 78 48 02 13 24 35 46 57 68 79",
+      "decoded": {
+        "t": "asset.query",
+        "id": 18,
+        "body": {
+          "n": [
+            {
+              "$b": "0112233445566778"
+            },
+            {
+              "$b": "0213243546576879"
+            }
+          ]
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

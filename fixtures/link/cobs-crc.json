@@ -1,0 +1,54 @@
+{
+  "format": "crc[]: { hex | ascii, crc32 }. cobs[]: { raw (hex), enc (hex), encode: true when the encoder must produce enc exactly; the decoder must always accept enc }. cobsFullBlock: 254 x 01 encodes to 256 bytes and the 255 byte form decodes too.",
+  "crc": [
+    {
+      "ascii": "123456789",
+      "crc32": 3421780262
+    },
+    {
+      "hex": "",
+      "crc32": 0
+    },
+    {
+      "hex": "00",
+      "crc32": 3523407757
+    },
+    {
+      "hex": "00 00 00 00",
+      "crc32": 558161692
+    }
+  ],
+  "cobs": [
+    {
+      "raw": "11 22 00 33",
+      "enc": "03 11 22 02 33",
+      "encode": true
+    },
+    {
+      "raw": "00",
+      "enc": "01 01",
+      "encode": true
+    },
+    {
+      "raw": "",
+      "enc": "01",
+      "encode": true
+    },
+    {
+      "raw": "11 22 33 44",
+      "enc": "05 11 22 33 44",
+      "encode": true
+    },
+    {
+      "raw": "11 22 00 00 00",
+      "enc": "03 11 22 01 01 01",
+      "encode": true
+    }
+  ],
+  "cobsFullBlock": {
+    "rawByte": 1,
+    "count": 254,
+    "encLength": 256,
+    "shortFormLength": 255
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "sys.host",
+  "cases": [
+    {
+      "name": "sleep with caption",
+      "valid": true,
+      "hex": "83 12 00 A2 0A 03 07 6A 4D 61 63 20 61 73 6C 65 65 70",
+      "decoded": {
+        "t": "sys.host",
+        "id": 0,
+        "body": {
+          "e": 3,
+          "s": "Mac asleep"
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "live",
+      "valid": true,
+      "hex": "83 12 00 A1 0A 01",
+      "decoded": {
+        "t": "sys.host",
+        "id": 0,
+        "body": {
+          "e": 1
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

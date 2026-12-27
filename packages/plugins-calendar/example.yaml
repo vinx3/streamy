@@ -1,0 +1,41 @@
+# Calendar agenda for streamy: merge these pieces into ~/.config/streamy/streamy.yaml.
+# It needs Calendar access for the terminal app that runs `streamy up`
+# (System Settings > Privacy & Security > Calendars).
+
+# 1. Load the plugin next to core.
+plugins: [core, calendar]
+
+# Optional settings (defaults shown):
+# settings:
+#   calendar:
+#     allDay: false       # also list all-day events, after the timed ones
+#     lookaheadDays: 7    # how far ahead rows roll over (1 to 30)
+#     soonMin: 10         # warning tone when an event starts within this many minutes
+#     calendars: [Work]   # only read these calendars (by title); default is all
+
+# 2. Add this profile under `profiles:`. Row 0 is the event in progress (or the next one).
+#    Tap opens its meeting link in the browser; long-press opens Calendar at today.
+profiles:
+  - id: calendar
+    name: Calendar
+    grid: [3, 3]
+    pages:
+      - id: today
+        title: Agenda
+        keys:
+          - { id: e0, at: [0, 0], span: [3, 1], tile: calendar.event, with: { index: 0 } }
+          - { id: e1, at: [0, 1], span: [3, 1], tile: calendar.event, with: { index: 1 } }
+          - { id: e2, at: [0, 2], span: [3, 1], tile: calendar.event, with: { index: 2 } }
+
+# 3. Add these keys to a page of the `desk` profile (pick free cells). core.nav finds the page
+#    `today` by id in any profile.
+#
+#      - id: agenda
+#        at: [0, 2]
+#        do: core.nav
+#        with: { page: today }
+#        face: { icon: lucide:calendar, label: Agenda, tone: azure }
+#      - { id: next-event, at: [1, 2], tile: calendar.next }
+#
+# Variables for `states:` / `if:` expressions: calendar:count, calendar:todayCount, calendar:nextTitle,
+# calendar:nextInMin (-1 when none), calendar:inMeeting.

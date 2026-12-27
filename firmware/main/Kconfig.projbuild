@@ -1,0 +1,39 @@
+menu "streamy"
+
+    choice SY_PRESENT_MODE
+        prompt "Frame presentation mode at rotation 0"
+        default SY_PRESENT_MODE_DIRECT
+        help
+            DIRECT renders straight into the two panel framebuffers (measured best tear-free mode
+            on this board). P2 renders 480x48 strips in internal RAM and copies them into the back
+            framebuffer (needed for any rotation other than 0, which always uses P2).
+
+        config SY_PRESENT_MODE_DIRECT
+            bool "DIRECT (LVGL direct mode on the two PSRAM framebuffers)"
+        config SY_PRESENT_MODE_P2
+            bool "P2 (PARTIAL strips + copy into back framebuffer)"
+    endchoice
+
+    config SY_ROTATION_DEFAULT
+        int "Default rotation in degrees (0 or 180)"
+        default 0
+        help
+            Measured on the real board: 0 puts pixel (0,0) top-left with the USB connector on the
+            right edge. The NVS key "rot" overrides this.
+
+    config SY_DEV_BUILD
+        bool "Developer build (extra console commands such as !panic, !flashgate)"
+        default y
+
+    config SY_RESET_HOP
+        bool "Turn every non-power reset into a 100 ms timer deep sleep"
+        default y
+        help
+            A bare esp_restart() with the RGB panel running hangs about one time in three on this
+            board (RTC watchdog rescues it). The hop avoids the second ROM boot problem.
+
+    config SY_TOUCH_I2C_HZ
+        int "GT911 I2C speed in Hz (falls back to 100000 on errors)"
+        default 400000
+
+endmenu

@@ -1,0 +1,92 @@
+# Spotify desktop app on macOS. The top row shows the song that is playing (the spotify plugin
+# reads it from Spotify's AppleScript interface, so macOS asks once to let your terminal app
+# control Spotify). Previous, play/pause and next also go to Spotify itself, so they never wake
+# another player. Volume uses the Mac's volume. Spotify chords checked 2026-11-28 against
+# https://support.spotify.com/us/article/keyboard-shortcuts/ ("Alt" there is the Option key on
+# a Mac).
+# Not included: Spotify's page no longer lists app volume up/down chords (system volume is used
+# instead), and Spotify documents the spotify: URL scheme for opening the app only on iOS and
+# Android, so "Open Spotify" launches the app by bundle id.
+pack: 1
+id: spotify
+name: Spotify
+description: The song that is playing, with previous, play, next, volume and like.
+icon: app:com.spotify.client
+tone: mint
+category: media
+requires:
+  apps: [com.spotify.client]
+  plugins: [spotify]
+profile:
+  name: Spotify
+  tone: mint
+  when: [{ app: com.spotify.client }]
+  grid: [3, 3]
+  pages:
+    - id: main
+      title: Spotify
+      keys:
+        - { id: now, at: [0, 0], span: [3, 1], tile: spotify.nowPlaying }
+        - id: prev
+          at: [0, 1]
+          do: spotify.previous
+          face: { icon: lucide:skip-back, label: Previous }
+        - id: play
+          at: [1, 1]
+          do: spotify.playPause
+          face: { icon: lucide:play, label: Play, tone: mint }
+        - id: next
+          at: [2, 1]
+          do: spotify.next
+          face: { icon: lucide:skip-forward, label: Next }
+        - id: vol-down
+          at: [0, 2]
+          do: core.volume
+          with: { delta: -6 }
+          face: { icon: lucide:volume-1, label: Vol −, tone: azure }
+        - id: vol-up
+          at: [1, 2]
+          do: core.volume
+          with: { delta: 6 }
+          face: { icon: lucide:volume-2, label: Vol +, tone: azure }
+        # "Like/Dislike Song: Alt + Shift + B"
+        - id: like
+          at: [2, 2]
+          do: core.hotkey
+          with: { keys: opt+shift+b }
+          face: { icon: lucide:heart, label: Like, tone: rose }
+keys:
+  - id: cover
+    title: Album cover
+    tile: spotify.cover
+  - id: open
+    title: Open Spotify
+    do: core.launch
+    with: { app: com.spotify.client }
+    face: { label: Spotify }
+  - id: shuffle
+    title: Shuffle
+    do: spotify.toggleShuffle
+    face: { icon: lucide:shuffle, label: Shuffle }
+  - id: repeat
+    title: Repeat
+    do: spotify.toggleRepeat
+    face: { icon: lucide:repeat, label: Repeat }
+  # "Go to Liked Songs: Alt + Shift + S"
+  - id: liked
+    title: Liked Songs
+    do: core.hotkey
+    with: { keys: opt+shift+s }
+    face: { icon: lucide:list-music, label: Liked }
+  # "Open Search: Cmd + K"
+  - id: search
+    title: Search Spotify
+    do: core.hotkey
+    with: { keys: cmd+k }
+    face: { icon: lucide:search, label: Search }
+  - id: mute
+    title: Mute
+    do: core.volume
+    with: { toggleMute: true }
+    face: { icon: lucide:volume-x, label: Mute }
+notes: Needs the spotify plugin (adding the pack turns it on). Like, liked songs and search need Spotify to be the frontmost app.

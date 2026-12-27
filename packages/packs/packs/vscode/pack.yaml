@@ -1,0 +1,126 @@
+# Visual Studio Code on macOS. Every chord is a VS Code default, checked 2026-11-28 against the
+# official macOS reference https://code.visualstudio.com/shortcuts/keyboard-shortcuts-macos.pdf
+# (linked from https://code.visualstudio.com/docs/configure/keybindings). F5 and F9 are sent as
+# real function keys, so they reach VS Code even when the top row is set to media keys.
+pack: 1
+id: vscode
+name: VS Code
+description: Command palette, files, terminal, symbols, search, format, comment and split.
+icon: app:com.microsoft.VSCode
+tone: azure
+category: dev
+requires:
+  apps: [com.microsoft.VSCode]
+profile:
+  name: VS Code
+  tone: azure
+  when: [{ app: com.microsoft.VSCode }]
+  grid: [3, 3]
+  pages:
+    - id: main
+      title: VS Code
+      keys:
+        # "⇧⌘P, F1 Show Command Palette"
+        - id: palette
+          at: [0, 0]
+          do: core.hotkey
+          with: { keys: cmd+shift+p }
+          face: { icon: lucide:command, label: Palette, tone: azure }
+        # "⌘P Quick Open, Go to File…"
+        - id: files
+          at: [1, 0]
+          do: core.hotkey
+          with: { keys: cmd+p }
+          face: { icon: lucide:file-search, label: Files }
+        # "⌃` Show integrated terminal"
+        - id: terminal
+          at: [2, 0]
+          do: core.hotkey
+          with: { keys: ctrl+grave }
+          face: { icon: lucide:terminal, label: Terminal }
+        # "⌘B Toggle Sidebar visibility"
+        - id: sidebar
+          at: [0, 1]
+          do: core.hotkey
+          with: { keys: cmd+b }
+          face: { icon: lucide:panel-left, label: Sidebar }
+        # "⇧⌘O Go to Symbol..."
+        - id: symbol
+          at: [1, 1]
+          do: core.hotkey
+          with: { keys: cmd+shift+o }
+          face: { icon: lucide:at-sign, label: Symbol }
+        # "⇧⌘F Show Search"
+        - id: search
+          at: [2, 1]
+          do: core.hotkey
+          with: { keys: cmd+shift+f }
+          face: { icon: lucide:text-search, label: Search }
+        # "⇧⌥F Format document"
+        - id: format
+          at: [0, 2]
+          do: core.hotkey
+          with: { keys: shift+opt+f }
+          face: { icon: lucide:wand-sparkles, label: Format, tone: violet }
+        # "⌘/ Toggle line comment"
+        - id: comment
+          at: [1, 2]
+          do: core.hotkey
+          with: { keys: cmd+slash }
+          face: { icon: lucide:message-square-code, label: Comment }
+        # "⌘\ Split editor"
+        - id: split
+          at: [2, 2]
+          do: core.hotkey
+          with: { keys: cmd+backslash }
+          face: { icon: lucide:columns-2, label: Split }
+keys:
+  # "F5 Start/Continue"
+  - id: debug
+    title: Start or continue debugging
+    do: core.hotkey
+    with: { keys: f5 }
+    face: { icon: lucide:play, label: Debug, tone: mint }
+  # "⇧F5 Stop"
+  - id: stop
+    title: Stop debugging
+    do: core.hotkey
+    with: { keys: shift+f5 }
+    face: { icon: lucide:square, label: Stop, tone: rose }
+  # "F9 Toggle breakpoint"
+  - id: breakpoint
+    title: Toggle breakpoint
+    do: core.hotkey
+    with: { keys: f9 }
+    face: { icon: lucide:circle-dot, label: Breakpoint, tone: rose }
+  # "⇧⌘E Show Explorer / Toggle focus"
+  - id: explorer
+    title: Show Explorer
+    do: core.hotkey
+    with: { keys: cmd+shift+e }
+    face: { icon: lucide:files, label: Explorer }
+  # "⌘T Show all Symbols"
+  - id: workspace-symbol
+    title: Symbol in workspace
+    do: core.hotkey
+    with: { keys: cmd+t }
+    face: { icon: lucide:braces, label: Symbols }
+  # "⇧⌘H Replace in files"
+  - id: replace
+    title: Replace in files
+    do: core.hotkey
+    with: { keys: cmd+shift+h }
+    face: { icon: lucide:replace, label: Replace }
+  # "⌃⇧` Create new terminal"
+  - id: new-terminal
+    title: New terminal
+    do: core.hotkey
+    with: { keys: ctrl+shift+grave }
+    face: { icon: lucide:square-terminal, label: New term }
+  # "⌘K Z Zen Mode (Esc Esc to exit)": a two-step chord, sent as a sequence
+  - id: zen
+    title: Zen mode
+    do: core.hotkey
+    with: { keys: [cmd+k, z] }
+    face: { icon: lucide:maximize, label: Zen }
+notes: Shortcuts assume VS Code's default keymap.

@@ -1,0 +1,22 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "sys.hello",
+  "cases": [
+    {
+      "name": "spec example",
+      "valid": true,
+      "hex": "83 10 01 A4 18 31 6E 73 74 72 65 61 6D 79 64 2F 30 2E 31 2E 30 18 32 1B 00 00 01 A2 22 06 CA 00 18 33 38 B3 0A 01",
+      "decoded": {
+        "t": "sys.hello",
+        "id": 1,
+        "body": {
+          "host": "streamyd/0.1.0",
+          "epochMs": 1795867200000,
+          "tzMin": -180,
+          "e": 1
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

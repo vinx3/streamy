@@ -1,0 +1,136 @@
+# Slack desktop app on macOS. Every chord is a Slack default, checked 2026-11-28 against:
+#   https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts (macOS table)
+#   https://slack.com/help/articles/115003340723-Navigate-Slack-with-your-keyboard (cmd+k: the
+#     shortcuts article has no Mac row for "Jump to a conversation")
+#   https://slack.com/help/articles/56579760042131-Work-with-Slackbot-outside-of-Slack (cmd+shift+o)
+# Not included: Slack documents no shortcut and no URL scheme for Slack AI, AI search, Recap,
+# Later or Saved items (https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack;
+# deep links at https://docs.slack.dev/interactivity/deep-linking/ cover only workspaces,
+# channels, DMs, files and apps, by id). AI answers appear at the top of a search (cmd+g).
+pack: 1
+id: slack
+name: Slack
+description: Jump to, search, unreads, threads, activity, status and huddle mute.
+icon: app:com.tinyspeck.slackmacgap
+tone: orchid
+category: communication
+requires:
+  apps: [com.tinyspeck.slackmacgap]
+profile:
+  name: Slack
+  tone: orchid
+  when: [{ app: com.tinyspeck.slackmacgap }]
+  grid: [3, 3]
+  pages:
+    - id: main
+      title: Slack
+      keys:
+        # "Press ⌘ K (Mac)" to jump to a conversation
+        - id: jump
+          at: [0, 0]
+          do: core.hotkey
+          with: { keys: cmd+k }
+          face: { icon: lucide:search, label: Jump to, tone: orchid }
+        # "Start a search" ⌘ G
+        - id: search
+          at: [1, 0]
+          do: core.hotkey
+          with: { keys: cmd+g }
+          face: { icon: lucide:text-search, label: Search }
+        # "Open the All unreads view" ⌘ Shift A
+        - id: unreads
+          at: [2, 0]
+          do: core.hotkey
+          with: { keys: cmd+shift+a }
+          face: { icon: lucide:inbox, label: Unreads }
+        # "Open the Threads view" ⌘ Shift T
+        - id: threads
+          at: [0, 1]
+          do: core.hotkey
+          with: { keys: cmd+shift+t }
+          face: { icon: lucide:messages-square, label: Threads }
+        # "Open the Activity view" ⌘ Shift M (mentions and reactions)
+        - id: activity
+          at: [1, 1]
+          do: core.hotkey
+          with: { keys: cmd+shift+m }
+          face: { icon: lucide:at-sign, label: Activity }
+        # "Set your status" ⌘ Shift Y
+        - id: status
+          at: [2, 1]
+          do: core.hotkey
+          with: { keys: cmd+shift+y }
+          face: { icon: lucide:smile-plus, label: Status, tone: amber }
+        # "Go back in history" ⌘ [
+        - id: back
+          at: [0, 2]
+          do: core.hotkey
+          with: { keys: cmd+leftbracket }
+          face: { icon: lucide:arrow-left, label: Back }
+        # "Mark all messages as read" Shift Esc
+        - id: read-all
+          at: [1, 2]
+          do: core.hotkey
+          with: { keys: shift+escape }
+          face: { icon: lucide:check-check, label: All read, tone: mint }
+        # "Toggle mute on a huddle" ⌘ Shift Space
+        - id: huddle-mute
+          at: [2, 2]
+          do: core.hotkey
+          with: { keys: cmd+shift+space }
+          face: { icon: lucide:mic-off, label: Mute, tone: rose }
+keys:
+  # "Go forward in history" ⌘ ]
+  - id: forward
+    title: Forward in history
+    do: core.hotkey
+    with: { keys: cmd+rightbracket }
+    face: { icon: lucide:arrow-right, label: Forward }
+  # "Start, join, leave, or end a huddle" ⌘ Shift H
+  - id: huddle
+    title: Start or leave a huddle
+    do: core.hotkey
+    with: { keys: cmd+shift+h }
+    face: { icon: lucide:headphones, label: Huddle, tone: mint }
+  # "Browse DMs" ⌘ Shift K
+  - id: dms
+    title: Direct messages
+    do: core.hotkey
+    with: { keys: cmd+shift+k }
+    face: { icon: lucide:message-square, label: DMs }
+  # "Search in the current conversation" ⌘ F
+  - id: find
+    title: Search this conversation
+    do: core.hotkey
+    with: { keys: cmd+f }
+    face: { icon: lucide:search, label: Find here }
+  # New message ⌘ N
+  - id: compose
+    title: New message
+    do: core.hotkey
+    with: { keys: cmd+n }
+    face: { icon: lucide:pencil-line, label: New }
+  # Next / previous unread channel or DM ⌥⇧↓ / ⌥⇧↑
+  - id: next-unread
+    title: Next unread conversation
+    do: core.hotkey
+    with: { keys: opt+shift+down }
+    face: { icon: lucide:chevron-down, label: Next unread }
+  - id: prev-unread
+    title: Previous unread conversation
+    do: core.hotkey
+    with: { keys: opt+shift+up }
+    face: { icon: lucide:chevron-up, label: Prev unread }
+  # "Mark all messages in current conversation as read" Esc
+  - id: read-here
+    title: Mark this conversation read
+    do: core.hotkey
+    with: { keys: escape }
+    face: { icon: lucide:check, label: Read }
+  # Slackbot Mini window: "press Cmd Shift O (Mac)" (the nearest documented route to Slack's AI)
+  - id: slackbot
+    title: Slackbot mini window
+    do: core.hotkey
+    with: { keys: cmd+shift+o }
+    face: { icon: lucide:sparkles, label: Slackbot, tone: violet }
+notes: Shortcuts assume Slack's default key bindings (Slack does not let you change them).

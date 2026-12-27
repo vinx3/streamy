@@ -1,0 +1,52 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "sys.cmd",
+  "cases": [
+    {
+      "name": "reboot",
+      "valid": true,
+      "hex": "83 15 05 A1 18 74 01",
+      "decoded": {
+        "t": "sys.cmd",
+        "id": 5,
+        "body": {
+          "op": 1
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "fbCrc of a rect",
+      "valid": true,
+      "hex": "83 15 06 A2 18 74 05 05 84 00 18 1C 18 A0 18 97",
+      "decoded": {
+        "t": "sys.cmd",
+        "id": 6,
+        "body": {
+          "op": 5,
+          "r": [
+            0,
+            28,
+            160,
+            151
+          ]
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "test pattern",
+      "valid": true,
+      "hex": "83 15 07 A2 18 74 03 06 01",
+      "decoded": {
+        "t": "sys.cmd",
+        "id": 7,
+        "body": {
+          "op": 3,
+          "v": 1
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

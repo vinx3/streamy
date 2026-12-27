@@ -1,0 +1,155 @@
+{
+  "format": "cases[]: { name, frame, wire (hex, both delimiters), crc32 }. encode(frame) equals wire.",
+  "cases": [
+    {
+      "name": "announce",
+      "frame": {
+        "type": "announce",
+        "first": false,
+        "last": false,
+        "bulk": false,
+        "rwnd": 0,
+        "seq": 0,
+        "ack": 0,
+        "payload": "01014d3c2b1a01000100"
+      },
+      "wire": "00 02 17 01 01 02 0A 08 01 01 4D 3C 2B 1A 01 02 01 05 4A 2E 2C DE 00",
+      "crc32": 3727437386
+    },
+    {
+      "name": "hello",
+      "frame": {
+        "type": "hello",
+        "first": false,
+        "last": false,
+        "bulk": false,
+        "rwnd": 0,
+        "seq": 0,
+        "ack": 0,
+        "payload": "01010df0feca000401"
+      },
+      "wire": "00 02 15 01 01 02 09 07 01 01 0D F0 FE CA 07 04 01 6E 65 70 89 00",
+      "crc32": 2305844590
+    },
+    {
+      "name": "helloAck",
+      "frame": {
+        "type": "helloAck",
+        "first": false,
+        "last": false,
+        "bulk": false,
+        "rwnd": 8,
+        "seq": 0,
+        "ack": 0,
+        "payload": "014d3c2b1a0df0feca0004021f000000"
+      },
+      "wire": "00 03 16 80 01 02 10 0A 01 4D 3C 2B 1A 0D F0 FE CA 04 04 02 1F 01 01 05 FE 08 B8 43 00",
+      "crc32": 1136134398
+    },
+    {
+      "name": "ack",
+      "frame": {
+        "type": "ack",
+        "first": false,
+        "last": false,
+        "bulk": false,
+        "rwnd": 8,
+        "seq": 0,
+        "ack": 5,
+        "payload": ""
+      },
+      "wire": "00 03 11 80 02 05 01 05 E4 02 65 CE 00",
+      "crc32": 3462726372
+    },
+    {
+      "name": "nak",
+      "frame": {
+        "type": "nak",
+        "first": false,
+        "last": false,
+        "bulk": false,
+        "rwnd": 8,
+        "seq": 0,
+        "ack": 5,
+        "payload": ""
+      },
+      "wire": "00 03 12 80 02 05 01 05 4A 70 F1 48 00",
+      "crc32": 1223782474
+    },
+    {
+      "name": "ping",
+      "frame": {
+        "type": "ping",
+        "first": false,
+        "last": false,
+        "bulk": false,
+        "rwnd": 4,
+        "seq": 0,
+        "ack": 5,
+        "payload": "61626364"
+      },
+      "wire": "00 03 13 40 03 05 04 09 61 62 63 64 26 2E EE F4 00",
+      "crc32": 4109250086
+    },
+    {
+      "name": "baudReq",
+      "frame": {
+        "type": "baudReq",
+        "first": false,
+        "last": false,
+        "bulk": false,
+        "rwnd": 4,
+        "seq": 0,
+        "ack": 1,
+        "payload": "20a10700"
+      },
+      "wire": "00 03 18 40 03 01 04 04 20 A1 07 05 61 ED 4E 03 00",
+      "crc32": 55504225
+    },
+    {
+      "name": "evKey",
+      "frame": {
+        "type": "data",
+        "first": true,
+        "last": true,
+        "bulk": false,
+        "rwnd": 8,
+        "seq": 7,
+        "ack": 3,
+        "payload": "83188000a5010202040a03141854131a0001e240"
+      },
+      "wire": "00 06 10 83 07 03 14 04 83 18 80 0D A5 01 02 02 04 0A 03 14 18 54 13 1A 08 01 E2 40 B8 F0 62 61 00",
+      "crc32": 1633874104
+    },
+    {
+      "name": "patch",
+      "frame": {
+        "type": "data",
+        "first": true,
+        "last": true,
+        "bulk": false,
+        "rwnd": 4,
+        "seq": 3,
+        "ack": 8,
+        "payload": "83182200a201020d82830402a106190172830403a10763333725"
+      },
+      "wire": "00 06 10 43 03 08 1A 04 83 18 22 1B A2 01 02 0D 82 83 04 02 A1 06 19 01 72 83 04 03 A1 07 63 33 37 25 BF 90 3C 2E 00",
+      "crc32": 775721151
+    },
+    {
+      "name": "bulk",
+      "frame": {
+        "type": "data",
+        "first": true,
+        "last": true,
+        "bulk": true,
+        "rwnd": 4,
+        "seq": 4,
+        "ack": 8,
+        "payload": "01535941310100020002000000040000000055aaff"
+      },
+      "wire": "00 06 10 47 04 08 15 07 01 53 59 41 31 01 02 02 02 02 01 01 02 04 01 01 01 08 55 AA FF 9C E5 DF 51 00",
+      "crc32": 1373627804
+    }
+  ]
+}

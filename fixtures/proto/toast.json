@@ -1,0 +1,35 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "toast",
+  "cases": [
+    {
+      "name": "default duration",
+      "valid": true,
+      "hex": "83 18 27 00 A2 07 6C 43 6F 6E 66 69 67 20 65 72 72 6F 72 0A 03",
+      "decoded": {
+        "t": "toast",
+        "id": 0,
+        "body": {
+          "s": "Config error",
+          "e": 3
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "with duration",
+      "valid": true,
+      "hex": "83 18 27 00 A3 07 65 53 61 76 65 64 0A 01 14 19 04 B0",
+      "decoded": {
+        "t": "toast",
+        "id": 0,
+        "body": {
+          "s": "Saved",
+          "e": 1,
+          "ms": 1200
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

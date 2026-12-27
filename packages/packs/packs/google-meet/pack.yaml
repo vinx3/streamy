@@ -1,0 +1,78 @@
+# Google Meet in the browser on macOS. The Meet tab must be the focused tab. Chords checked
+# 2026-11-28 against:
+#   https://support.google.com/a/users/answer/9896256 (Use Meet keyboard shortcuts)
+#   https://support.google.com/meet/answer/15738543 (Meet with a screen reader: macOS list)
+#   https://support.google.com/a/users/answer/9948896 ("enter meet.new" to start a meeting)
+# Not included: Meet has no shortcut for leaving a call (only the red button).
+pack: 1
+id: google-meet
+name: Google Meet
+description: Mic, camera, raise hand, captions and chat in a call; start a new meeting.
+icon: lucide:video
+tone: lime
+category: communication
+profile:
+  name: Meet
+  tone: lime
+  # Follows a Meet tab in Chrome, Arc or Safari.
+  when:
+    - { url: 'meet.google.com/*' }
+  grid: [3, 3]
+  pages:
+    - id: call
+      title: Meet
+      keys:
+        # Microphone on / off: Command + d
+        - id: mic
+          at: [0, 0]
+          do: core.hotkey
+          with: { keys: cmd+d }
+          face: { icon: lucide:mic, label: Mic, tone: rose }
+        # Camera on / off: Command + e
+        - id: camera
+          at: [1, 0]
+          do: core.hotkey
+          with: { keys: cmd+e }
+          face: { icon: lucide:video, label: Camera, tone: rose }
+        # Raise / lower hand: Control + Command + h
+        - id: hand
+          at: [2, 0]
+          do: core.hotkey
+          with: { keys: ctrl+cmd+h }
+          face: { icon: lucide:hand, label: Hand, tone: amber }
+        # "Show or hide captions: c"
+        - id: captions
+          at: [0, 1]
+          do: core.hotkey
+          with: { keys: c }
+          face: { icon: lucide:captions, label: Captions }
+        # Chat: Control + Command + c
+        - id: chat
+          at: [1, 1]
+          do: core.hotkey
+          with: { keys: ctrl+cmd+c }
+          face: { icon: lucide:message-square, label: Chat }
+        # "Participants: Control + Command + p"
+        - id: people
+          at: [2, 1]
+          do: core.hotkey
+          with: { keys: ctrl+cmd+p }
+          face: { icon: lucide:users, label: People }
+        - id: back
+          at: [0, 2]
+          do: core.nav
+          with: { back: true }
+          face: { icon: lucide:arrow-left, label: Back }
+        - id: new-meeting
+          at: [2, 2]
+          do: core.url
+          with: { url: https://meet.new }
+          face: { icon: lucide:plus, label: New call, tone: lime }
+keys:
+  # Shortcut list: Control + Command + /
+  - id: help
+    title: Meet shortcut list
+    do: core.hotkey
+    with: { keys: ctrl+cmd+slash }
+    face: { icon: lucide:keyboard, label: Shortcuts }
+notes: Mic, camera, hand, captions and chat act on the focused Meet tab.

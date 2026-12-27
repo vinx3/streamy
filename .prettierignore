@@ -1,0 +1,12 @@
+node_modules
+pnpm-lock.yaml
+.re
+docs
+firmware
+fixtures
+dist
+build
+coverage
+packages/protocol/src/gen
+test-results
+playwright-report

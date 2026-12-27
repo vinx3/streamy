@@ -1,0 +1,21 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "ev.state",
+  "cases": [
+    {
+      "name": "stale dim",
+      "valid": true,
+      "hex": "83 18 84 00 A3 0A 03 06 01 18 61 18 26",
+      "decoded": {
+        "t": "ev.state",
+        "id": 0,
+        "body": {
+          "e": 3,
+          "v": 1,
+          "bri": 38
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

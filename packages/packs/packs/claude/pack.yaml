@@ -1,0 +1,51 @@
+# Claude monitor: every open Claude Code session as a key (state, project, context fill against
+# the "dumb zone" threshold) and, one swipe to the left, today's API-equivalent spend. Needs the
+# Claude Code hooks (`streamy claude hooks` prints them); see docs/claude-monitor.md.
+# The sessions page has 8 session keys, matching the claude plugin's `sessionSlots` setting.
+# Put the "Claude" key (claude.status) on any page: tapping it opens the sessions page.
+pack: 1
+id: claude
+name: Claude monitor
+description: Open Claude Code sessions by attention priority, context fill and today's spend.
+icon: lucide:bot
+tone: orchid
+category: productivity
+requires:
+  plugins: [claude]
+profile:
+  name: Claude
+  tone: orchid
+  # No `when`: installing adds a key that opens this profile, and every page has a way back.
+  grid: [3, 3]
+  pages:
+    # Page order is the swipe order: swiping left from the sessions page shows the spend page.
+    - id: claude-sessions
+      title: Claude sessions
+      keys:
+        - { id: s0, at: [0, 0], tile: claude.session, with: { slot: 0 } }
+        - { id: s1, at: [1, 0], tile: claude.session, with: { slot: 1 } }
+        - { id: s2, at: [2, 0], tile: claude.session, with: { slot: 2 } }
+        - { id: s3, at: [0, 1], tile: claude.session, with: { slot: 3 } }
+        - { id: s4, at: [1, 1], tile: claude.session, with: { slot: 4 } }
+        - { id: s5, at: [2, 1], tile: claude.session, with: { slot: 5 } }
+        - { id: s6, at: [0, 2], tile: claude.session, with: { slot: 6 } }
+        - { id: s7, at: [1, 2], tile: claude.session, with: { slot: 7 } }
+        - id: back
+          at: [2, 2]
+          do: core.nav
+          with: { back: true }
+          face: { icon: lucide:arrow-left, label: Back }
+    - id: claude-spend
+      title: Claude spend
+      keys:
+        - { id: total, at: [0, 0], span: [3, 1], tile: claude.spend, with: { view: total } }
+        - { id: projects, at: [0, 1], span: [3, 1], tile: claude.spend, with: { view: projects } }
+        - { id: models, at: [0, 2], span: [2, 1], tile: claude.spend, with: { view: models } }
+        - id: back
+          at: [2, 2]
+          do: core.nav
+          with: { back: true }
+          face: { icon: lucide:arrow-left, label: Back }
+keys:
+  - { id: status, title: Claude monitor, tile: claude.status }
+notes: Needs the claude plugin (adding the pack turns it on) and the hooks from `streamy claude hooks`.

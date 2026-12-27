@@ -1,0 +1,45 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "timer.set",
+  "cases": [
+    {
+      "name": "pomodoro with done action",
+      "valid": true,
+      "hex": "83 18 29 10 A6 12 00 18 8E 1A 00 16 E3 60 18 8F 1A 00 16 E3 60 18 90 F5 18 22 00 18 91 A3 0A 01 01 02 18 8B 01",
+      "decoded": {
+        "t": "timer.set",
+        "id": 16,
+        "body": {
+          "x": 0,
+          "durMs": 1500000,
+          "remMs": 1500000,
+          "run": true,
+          "dir": 0,
+          "done": {
+            "e": 1,
+            "p": 2,
+            "home": 1
+          }
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "stopwatch",
+      "valid": true,
+      "hex": "83 18 29 11 A5 12 01 18 8E 00 18 8F 00 18 90 F4 18 22 01",
+      "decoded": {
+        "t": "timer.set",
+        "id": 17,
+        "body": {
+          "x": 1,
+          "durMs": 0,
+          "remMs": 0,
+          "run": false,
+          "dir": 1
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

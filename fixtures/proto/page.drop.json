@@ -1,0 +1,23 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "page.drop",
+  "cases": [
+    {
+      "name": "three pages",
+      "valid": true,
+      "hex": "83 18 24 00 A1 0D 83 03 04 19 01 2C",
+      "decoded": {
+        "t": "page.drop",
+        "id": 0,
+        "body": {
+          "n": [
+            3,
+            4,
+            300
+          ]
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

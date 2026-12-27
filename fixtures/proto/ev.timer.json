@@ -1,0 +1,35 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "ev.timer",
+  "cases": [
+    {
+      "name": "done",
+      "valid": true,
+      "hex": "83 18 83 00 A3 12 00 0A 01 18 32 1B 00 00 01 A2 22 06 CA 00",
+      "decoded": {
+        "t": "ev.timer",
+        "id": 0,
+        "body": {
+          "x": 0,
+          "e": 1,
+          "epochMs": 1795867200000
+        }
+      },
+      "roundtrip": true
+    },
+    {
+      "name": "done without time",
+      "valid": true,
+      "hex": "83 18 83 00 A2 12 01 0A 01",
+      "decoded": {
+        "t": "ev.timer",
+        "id": 0,
+        "body": {
+          "x": 1,
+          "e": 1
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

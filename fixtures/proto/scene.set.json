@@ -1,0 +1,28 @@
+{
+  "format": "cases[]: { name, valid, hex (CBOR message), decoded ($b = byte string as hex), roundtrip }. valid: decode(hex) equals decoded; roundtrip: encode(decoded) equals hex.",
+  "type": "scene.set",
+  "cases": [
+    {
+      "name": "order home offline lock persist",
+      "valid": true,
+      "hex": "83 18 25 0D A6 0C 04 18 8A 83 01 02 03 18 8B 01 18 8C 14 18 8D 15 18 67 F5",
+      "decoded": {
+        "t": "scene.set",
+        "id": 13,
+        "body": {
+          "rev": 4,
+          "order": [
+            1,
+            2,
+            3
+          ],
+          "home": 1,
+          "offline": 20,
+          "lock": 21,
+          "persist": true
+        }
+      },
+      "roundtrip": true
+    }
+  ]
+}

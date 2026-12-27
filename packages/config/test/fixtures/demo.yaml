@@ -1,0 +1,93 @@
+version: 1
+device:
+  port: auto                    # or /dev/cu.usbserial-110
+  maxBaud: 500000
+  rotation: 180
+  brightness: 80
+  idle: { dimAfterSec: 120, dimTo: 25, sleepAfterSec: 1800, goneAfterSec: 20 }
+theme: obsidian
+plugins: [core, ./plugins/git-status.tsx]
+settings:
+  core: { shell: true }         # shell actions are opt-in
+switching: { mode: auto, debounceMs: 150 }
+
+profiles:
+  - id: desk
+    name: Desk
+    grid: [3, 3]
+    pages:
+      - id: home
+        title: Desk
+        keys:
+          - { at: [0, 0], tile: core.app, with: { app: com.microsoft.VSCode } }
+          - { at: [1, 0], tile: core.app, with: { app: com.apple.Safari } }
+          - { at: [2, 0], span: [1, 2], tile: core.pomodoro, with: { work: 25, rest: 5 } }
+          - at: [0, 1]
+            do: core.shell
+            with: { run: pnpm test, cwd: ~/Projects/app }
+            face: { icon: lucide:flask-conical, label: Tests, tone: mint }
+            on:
+              long: { do: core.shell, with: { run: pnpm run deploy, cwd: ~/Projects/app },
+                      confirm: "Deploy?", timeoutSec: 120 }
+          - at: [1, 1]
+            do: core.volume
+            with: { toggleMute: true }
+            face: { icon: lucide:volume-2, label: Sound, tone: azure }
+            states:
+              - { when: "media:muted", set: { icon: lucide:volume-x, label: Muted, tone: rose,
+                                              active: true } }
+          - { at: [0, 2], tile: core.stats, with: { metric: cpu, history: 30 } }
+          - { at: [1, 2], tile: core.media, with: { control: playPause } }
+          - at: [2, 2]
+            do: core.multi
+            with:
+              steps:
+                - { do: core.launch, with: { app: com.tinyspeck.slackmacgap } }
+                - { delay: 400 }
+                - { do: core.hotkey, with: { keys: cmd+k } }
+            face: { icon: lucide:message-square, label: Jump, tone: orchid }
+      - id: tools
+        title: Tools
+        keys:
+          - { at: [0, 0], tile: git.status, with: { repo: ~/Projects/app } }
+          - at: [1, 0]
+            do: core.url
+            with: { url: "http://localhost:3000" }
+            face: { icon: lucide:globe, label: Local, tone: cyan }
+          - { at: [2, 0], tile: core.clock, with: { format: "%H:%M" } }
+          - { at: [0, 2], tile: core.brightness, with: { step: -20 } }
+          - { at: [2, 2], tile: core.brightness, with: { step: 20 } }
+
+  - id: code
+    name: Code
+    tone: azure
+    when: [{ app: com.microsoft.VSCode }]
+    grid: [4, 4]
+    pages:
+      - id: main
+        keys:
+          - { at: [0, 0], do: core.hotkey, with: { keys: cmd+shift+p },
+              face: { icon: lucide:command, label: Palette } }
+          - { at: [1, 0], do: core.hotkey, with: { keys: cmd+p },
+              face: { icon: lucide:file-search, label: Files } }
+          - { at: [2, 0], do: core.hotkey, with: { keys: ctrl+grave },
+              face: { icon: lucide:terminal, label: Term } }
+          - { at: [3, 0], do: core.hotkey, with: { keys: cmd+b },
+              face: { icon: lucide:panel-left, label: Side } }
+          - { at: [0, 1], do: core.hotkey, with: { keys: f5 },
+              face: { icon: lucide:play, label: Debug, tone: mint } }
+          - { at: [1, 1], do: core.hotkey, with: { keys: shift+f5 },
+              face: { icon: lucide:square, label: Stop, tone: rose } }
+          - { at: [2, 1], span: [2, 1], tile: git.status, with: { repo: ~/Projects/app } }
+          - { at: [0, 3], tile: core.stats, with: { metric: cpu, history: 30 } }
+          - { at: [1, 3], tile: core.stats, with: { metric: mem, history: 30 } }
+          - { at: [3, 3], tile: core.pomodoro, with: { work: 25, rest: 5 } }
+
+offline:
+  id: offline
+  grid: [3, 3]
+  keys:
+    - { at: [0, 0], span: [3, 1], tile: core.clock, with: { format: "%H:%M", size: xxl }, offline: keep }
+    - { at: [0, 1], tile: core.pomodoro, with: { work: 25, rest: 5 }, offline: keep }
+    - { at: [0, 2], tile: core.brightness, with: { step: -20 }, offline: keep }
+    - { at: [2, 2], tile: core.brightness, with: { step: 20 }, offline: keep }
